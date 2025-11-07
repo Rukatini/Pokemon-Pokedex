@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pokédex — All Pokémon</title>
+    <link rel="stylesheet" href="aura.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>Pokédex</h1>
+      <p class="subtitle">Browse every Pokémon with number and image</p>
+      <div class="controls">
+        <div class="search-wrap">
+          <input id="search" type="search" placeholder="Search by name or # (e.g. 25)" aria-label="Search Pokémon" />
+          <button id="searchClear" class="search-clear" aria-label="Clear search">×</button>
+        </div>
+        <select id="generation">
+          <option value="all">All generations</option>
+          <option value="1">Generation I</option>
+          <option value="2">Generation II</option>
+          <option value="3">Generation III</option>
+          <option value="4">Generation IV</option>
+          <option value="5">Generation V</option>
+          <option value="6">Generation VI</option>
+          <option value="7">Generation VII</option>
+          <option value="8">Generation VIII</option>
+          <option value="9">Generation IX</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- layout: sidebar + content -->
+    <div class="layout">
+      <aside id="typeFilters" class="type-filters">
+        <div class="type-header">
+          <h3>Filter by type</h3>
+          <button id="toggleFilters" class="filter-toggle" aria-label="Toggle filters">☰</button>
+        </div>
+        <div id="specialFilters" class="special-filters">
+          <button id="noEvoFilter" class="type-chip no-evo-chip" disabled aria-pressed="false">No evolutions</button>
+        </div>
+        <div id="typeList" class="type-list">Loading types…</div>
+      </aside>
+
+      <div class="content">
+        <main>
+          <div id="message" class="message">Loading Pokémon…</div>
+          <section id="grid" class="grid" aria-live="polite"></section>
+        </main>
+
+    <!-- layout: sidebar + content -->
+    <div class="layout">
+      <aside id="typeFilters" class="type-filters">
+        <div class="type-header">
+          <h3>Filter by type</h3>
+          <button id="toggleFilters" class="filter-toggle" aria-label="Toggle filters">☰</button>
+        </div>
+        <div id="typeList" class="type-list">Loading types…</div>
+      </aside>
+
+      <div class="content">
+    <!-- Dex entry modal -->
+    <div id="dexModal" class="dex-modal" aria-hidden="true">
+      <div class="dex-backdrop" data-close></div>
+      <div class="dex-card" role="dialog" aria-modal="true" aria-labelledby="dexTitle">
+        <button class="dex-close" data-close aria-label="Close">✕</button>
+        <div class="dex-inner">
+          <header class="dex-header">
+            <div class="dex-num" id="dexNum">#000</div>
+            <div class="dex-title-wrap">
+              <h2 id="dexTitle" class="dex-title">Pokémon</h2>
+              <div class="dex-sub">Dex entry</div>
+            </div>
+          </header>
+          <div class="dex-body">
+            <div class="dex-left">
+              <div class="dex-sprite">
+                <div class="dex-artwrap">
+                  <img id="dexImg" src="" alt="" class="dex-art primary" />
+                  <img id="dexImgAlt" src="" alt="" class="dex-art alt" aria-hidden="true" />
+                </div>
+                <!-- tiny loading indicator will show next to the toggle while the shiny loads -->
+                <button id="toggleShiny" class="shiny-toggle" aria-pressed="false" disabled style="margin-top:10px;">Show Shiny</button>
+                <span id="shinyLoader" class="shiny-loader" aria-hidden="true" title="Loading shiny"></span>
+              </div>
+              <div class="dex-types" id="dexTypes"></div>
+            </div>
+            <div class="dex-right">
+              <p id="dexFlavor" class="dex-flavor"></p>
+              <h3>Base stats</h3>
+              <div id="dexTotal" class="dex-total"></div>
+              <div id="statLegend" class="stat-legend" aria-hidden="false">
+                <span class="legend-item"><span class="legend-dot legend-high"></span> High (≥100)</span>
+                <span class="legend-item"><span class="legend-dot legend-med"></span> Medium (50–99)</span>
+                <span class="legend-item"><span class="legend-dot legend-low"></span> Low (&lt;50)</span>
+              </div>
+              <ul id="dexStats" class="dex-stats"></ul>
+              <h3 style="margin-top:12px">Evolution</h3>
+              <div id="dexEvo" class="dex-evo"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+      </div>
+    </div>
+
+    <footer>
+      <small>Data from <a href="https://pokeapi.co/">PokéAPI</a>. Images from official artwork when available.</small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
